@@ -1,0 +1,17 @@
+{
+  "short_name": "Flappy Kitty",
+  "name": "Flappy Kitty: Sky Adventure",
+  "icons": [
+    {
+      "src": "icon.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "index.html",
+  "background_color": "#ffdeeb",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#ff7fa7"
+}
