@@ -679,3 +679,23 @@ function loop() {
 
 // Initial draw
 loop();
+function bindStartButton() {
+    const startBtn = document.getElementById("start-btn");
+    const restartBtn = document.getElementById("restart-btn");
+
+    const triggerStart = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        startGame();
+    };
+
+    if (startBtn) {
+        startBtn.addEventListener("click", triggerStart);
+        startBtn.addEventListener("touchend", triggerStart, { passive: false });
+    }
+    if (restartBtn) {
+        restartBtn.addEventListener("click", triggerStart);
+        restartBtn.addEventListener("touchend", triggerStart, { passive: false });
+    }
+}
+bindStartButton();
