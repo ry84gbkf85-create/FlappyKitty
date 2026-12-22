@@ -100,11 +100,11 @@ let particles = [];
 let pipes = [];
 let items = [];
 
-// Kitty Object
+// Kitty Object (Authentic Hello Kitty Style)
 const kitty = {
-    x: 75,
+    x: 85,
     y: 250,
-    radius: 20,
+    radius: 22,
     velocity: 0,
     angle: 0,
     wingAngle: 0,
@@ -119,9 +119,8 @@ const kitty = {
     flap() {
         this.velocity = FLAP_FORCE;
         AudioEngine.playJump();
-        // Spawn flap sparkles
-        for (let i = 0; i < 5; i++) {
-            particles.push(new Particle(this.x - 10, this.y, '#ffb6c1'));
+        for (let i = 0; i < 6; i++) {
+            particles.push(new Particle(this.x - 12, this.y + 4, '#ffb6c1'));
         }
     },
     
@@ -130,13 +129,12 @@ const kitty = {
         this.y += this.velocity;
         
         // Wing flutter animation
-        this.wingAngle += 0.25 * this.wingDir;
-        if (Math.abs(this.wingAngle) > 0.6) this.wingDir *= -1;
+        this.wingAngle += 0.28 * this.wingDir;
+        if (Math.abs(this.wingAngle) > 0.65) this.wingDir *= -1;
         
-        // Rotation based on velocity
-        this.angle = Math.min(Math.max(this.velocity * 0.04, -0.4), 0.7);
+        // Subtle tilt when flapping/falling
+        this.angle = Math.min(Math.max(this.velocity * 0.035, -0.25), 0.5);
         
-        // Floor & Ceiling bounds
         if (this.y + this.radius > canvas.height - 75) {
             this.y = canvas.height - 75 - this.radius;
             gameOver();
@@ -152,137 +150,69 @@ const kitty = {
         ctx.translate(this.x, this.y);
         ctx.rotate(this.angle);
         
-        // --- Tiny Fluttering Angel Wings (Behind Kitty) ---
+        // --- Tiny Angel Wings (Behind Kitty) ---
         ctx.fillStyle = "#ffffff";
-        ctx.strokeStyle = "#ffa6c9";
-        ctx.lineWidth = 1.5;
-        ctx.save();
-        ctx.translate(-14, 2);
-        ctx.rotate(this.wingAngle);
-        // Top wing
-        ctx.beginPath();
-        ctx.ellipse(0, -6, 13, 7, -Math.PI / 6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        // Bottom wing feather
-        ctx.beginPath();
-        ctx.ellipse(-3, 2, 9, 5, Math.PI / 6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-        
-        // --- Kitty Body (Cute overalls) ---
-        ctx.fillStyle = "#ff7fa7"; // Pink overalls
-        ctx.beginPath();
-        ctx.arc(0, 12, 14, 0, Math.PI * 2);
-        ctx.fill();
-        // Blue sleeves/shirt peek
-        ctx.fillStyle = "#8cd3ff";
-        ctx.beginPath();
-        ctx.arc(-11, 10, 5, 0, Math.PI * 2);
-        ctx.arc(11, 10, 5, 0, Math.PI * 2);
-        ctx.fill();
-        
-        // --- Kitty Head ---
-        ctx.fillStyle = "#ffffff";
-        ctx.strokeStyle = "#4a2d38";
-        ctx.lineWidth = 2.5;
-        
-        // Ears
-        ctx.beginPath();
-        // Left Ear
-        ctx.moveTo(-16, -9);
-        ctx.lineTo(-19, -24);
-        ctx.lineTo(-7, -15);
-        // Right Ear
-        ctx.moveTo(7, -15);
-        ctx.lineTo(19, -24);
-        ctx.lineTo(16, -9);
-        ctx.fill();
-        ctx.stroke();
-        
-        // Inner ears (pink)
-        ctx.fillStyle = "#ffb3d1";
-        ctx.beginPath();
-        ctx.moveTo(-14, -11); ctx.lineTo(-16, -20); ctx.lineTo(-9, -15);
-        ctx.moveTo(9, -15); ctx.lineTo(16, -20); ctx.lineTo(14, -11);
-        ctx.fill();
-        
-        // Head Base Oval
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.ellipse(0, -1, 19, 15, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        
-        // --- Eyes ---
-        ctx.fillStyle = "#331a24";
-        // Left Eye
-        ctx.beginPath();
-        ctx.arc(-7, -2, 2.2, 0, Math.PI * 2);
-        ctx.fill();
-        // Right Eye (Cute Wink!)
-        ctx.beginPath();
-        ctx.arc(7, -2, 2.2, 0, Math.PI * 2);
-        ctx.fill();
-        // Eye shine
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(-7.8, -2.8, 0.8, 0, Math.PI * 2);
-        ctx.fill();
-        
-        // --- Yellow Nose ---
-        ctx.fillStyle = "#ffcb05";
-        ctx.beginPath();
-        ctx.ellipse(0, 1.5, 2, 1.3, 0, 0, Math.PI * 2);
-        ctx.fill();
-        
-        // --- Whiskers ---
-        ctx.strokeStyle = "#4a2d38";
-        ctx.lineWidth = 1.8;
-        // Left whiskers
-        ctx.beginPath();
-        ctx.moveTo(-15, -1); ctx.lineTo(-24, -2);
-        ctx.moveTo(-15, 2);  ctx.lineTo(-23, 4);
-        // Right whiskers
-        ctx.moveTo(15, -1);  ctx.lineTo(24, -2);
-        ctx.moveTo(15, 2);   ctx.lineTo(23, 4);
-        ctx.stroke();
-        
-        // --- Iconic Big Red Bow (Left Ear) ---
-        ctx.fillStyle = "#ff2e5b";
-        ctx.strokeStyle = "#4a2d38";
+        ctx.strokeStyle = "#2b2b2b";
         ctx.lineWidth = 2;
         
+        // Left (Back) Wing
         ctx.save();
-        ctx.translate(-12, -16);
-        // Center knot
+        ctx.translate(-16, 2);
+        ctx.rotate(this.wingAngle);
         ctx.beginPath();
-        ctx.arc(0, 0, 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        // Left loop
-        ctx.beginPath();
-        ctx.ellipse(-7, -1, 7, 5, -0.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        // Right loop
-        ctx.beginPath();
-        ctx.ellipse(7, 1, 7, 5, 0.2, 0, Math.PI * 2);
+        ctx.ellipse(0, -8, 14, 8, -Math.PI / 5, 0, Math.PI * 2);
+        ctx.ellipse(-2, 0, 10, 6, -Math.PI / 10, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
         ctx.restore();
         
-        // Blush
-        ctx.fillStyle = "rgba(255, 130, 170, 0.45)";
+        // --- Body / Clothes (Classic Blue Overalls with Yellow Buttons) ---
+        // Little white legs/paws
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#2b2b2b";
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.arc(-11, 2, 3, 0, Math.PI * 2);
-        ctx.arc(11, 2, 3, 0, Math.PI * 2);
+        ctx.ellipse(-6, 21, 5, 7, 0, 0, Math.PI * 2);
+        ctx.ellipse(5, 21, 5, 7, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
+
+        // Blue Overalls (Sanrio classic blue)
+        ctx.fillStyle = "#2d78cd";
+        ctx.beginPath();
+        ctx.roundRect(-12, 5, 24, 15, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        // Red/Pink shirt sleeves
+        ctx.fillStyle = "#ff4170";
+        ctx.beginPath();
+        ctx.arc(-11, 10, 4.5, 0, Math.PI * 2);
+        ctx.arc(11, 10, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Tiny white hands
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(-13, 11, 3.5, 0, Math.PI * 2);
+        ctx.arc(13, 11, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Two yellow buttons on overalls
+        ctx.fillStyle = "#ffda00";
+        ctx.beginPath();
+        ctx.arc(-5, 12, 1.8, 0, Math.PI * 2);
+        ctx.arc(5, 12, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // --- Hello Kitty Head (Iconic Horizontal Oval) ---
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#2b2b2b";
+        ctx.lineWidth = 2.5;
         
-        ctx.restore();
-    }
-};
+        // Ears (Pointy
 
 // Particles (Sparkles / Heart Trail)
 class Particle {
