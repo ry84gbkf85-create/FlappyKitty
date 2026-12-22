@@ -4,14 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Flappy Kitty!</title>
-    
+
     <!-- iOS / PWA Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Flappy Kitty">
     <link rel="apple-touch-icon" href="icon.png">
     <link rel="manifest" href="manifest.json">
-    
+
     <style>
         * {
             box-sizing: border-box;
@@ -47,61 +48,58 @@
             height: 100%;
             background: linear-gradient(180deg, #bfeeff 0%, #ffdeeb 100%);
         }
-        
+
         /* Overlay UI */
         .overlay {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
+            padding: 16px;
             pointer-events: none;
             z-index: 10;
         }
-        
-        /* Menu Screen */
+
+        /* Compact Centered Mini Box */
         #start-screen, #gameover-screen {
             pointer-events: auto;
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            padding: 24px;
-            border-radius: 28px;
+            padding: 18px 20px;
+            border-radius: 22px;
             text-align: center;
-            border: 4px solid #ff7fa7;
-            box-shadow: 0 12px 0 #fca1c1, 0 15px 30px rgba(0,0,0,0.1);
-            width: 85%;
-            max-width: 340px;
+            border: 3px solid #ff7fa7;
+            box-shadow: 0 8px 0 #fca1c1, 0 14px 28px rgba(0, 0, 0, 0.16);
+            width: min(76vw, 270px);
+            max-height: 60vh;
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        
-        h1 {
+
+        #start-screen h1, #gameover-screen h1 {
             color: #ff527b;
-            font-size: 32px;
-            margin: 0 0 10px 0;
-            text-shadow: 2px 2px 0px #fff, 4px 4px 0px #ffb3c6;
+            font-size: 24px;
+            margin: 0 0 4px 0;
+            text-shadow: 2px 2px 0px #fff, 3px 3px 0px #ffb3c6;
             animation: bounce 2s infinite ease-in-out;
         }
-        
-        p {
+
+        #start-screen p, #gameover-screen p {
             color: #8b5d6c;
-            font-size: 14px;
-            margin: 5px 0 15px 0;
+            font-size: 12px;
+            margin: 0 0 10px 0;
             font-weight: bold;
         }
 
         .stats-box {
             background: #fff3f7;
             border: 2px dashed #ff99b6;
-            border-radius: 16px;
-            padding: 12px;
-            margin-bottom: 20px;
+            border-radius: 14px;
+            padding: 8px 10px;
+            margin-bottom: 12px;
             color: #ff4070;
-            font-size: 16px;
+            font-size: 13px;
             font-weight: bold;
         }
 
@@ -110,18 +108,18 @@
             color: white;
             border: none;
             border-radius: 50px;
-            padding: 14px 36px;
-            font-size: 20px;
+            padding: 10px 24px;
+            font-size: 15px;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 6px 0 #b31e43, 0 8px 15px rgba(255, 64, 112, 0.4);
-            transition: all 0.1s ease;
+            box-shadow: 0 4px 0 #b31e43, 0 6px 12px rgba(255, 64, 112, 0.35);
+            transition: transform 0.1s ease;
             text-transform: uppercase;
             font-family: inherit;
         }
         .btn:active {
-            transform: translateY(4px);
-            box-shadow: 0 2px 0 #b31e43, 0 4px 8px rgba(255, 64, 112, 0.3);
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #b31e43;
         }
 
         /* Top HUD */
@@ -150,10 +148,10 @@
             align-items: center;
             gap: 5px;
         }
-        
+
         @keyframes bounce {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+            50% { transform: translateY(-6px); }
         }
 
         /* Hidden Class */
@@ -180,7 +178,7 @@
         <p>Help Kitty flutter through the candy towers! 🎀</p>
         <div class="stats-box">
             <div>Tap anywhere to flap!</div>
-            <div style="font-size: 13px; margin-top: 5px; color:#ff7fa7;">Collect 🍓 for bonus points!</div>
+            <div style="font-size: 12px; margin-top: 4px; color:#ff7fa7;">Collect 🍓 for bonus points!</div>
         </div>
         <button class="btn" id="start-btn">TAP TO FLY</button>
     </div>
@@ -190,8 +188,8 @@
         <h1>Ouchie! 💕</h1>
         <p>Kitty bumped into something!</p>
         <div class="stats-box">
-            <div style="font-size: 18px;">Score: <span id="final-score">0</span></div>
-            <div style="font-size: 14px; margin-top: 5px; color:#9c6374;">Best Score: <span id="high-score">0</span></div>
+            <div style="font-size: 15px;">Score: <span id="final-score">0</span></div>
+            <div style="font-size: 12px; margin-top: 4px; color:#9c6374;">Best Score: <span id="high-score">0</span></div>
         </div>
         <button class="btn" id="restart-btn">PLAY AGAIN 🐾</button>
     </div>
